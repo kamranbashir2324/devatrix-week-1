@@ -1,86 +1,121 @@
 
-# Devatrix – Linux Service Setup & Troubleshooting Toolkit
+# Devatrix Week 1 – Linux Service Setup & Troubleshooting Toolkit
 
 ## Project Overview
 
-This project was developed as part of the Devatrix Technologies Engineering Fellowship Program (Week 1).
+This project is part of the Devatrix Technologies Engineering Fellowship Program (2026–27).
 
-It demonstrates basic Linux administration, Bash scripting, service management, networking, and troubleshooting using a local Python HTTP server.
+The objective is to build a Linux Service Setup and Troubleshooting Toolkit using Linux commands, Bash scripting, Git, and basic networking concepts.
+
+The project demonstrates how to set up, start, stop, monitor, and troubleshoot a local HTTP service on an Ubuntu Linux system.
+
+## Project Objectives
+
+- Automate project setup using Bash scripting.
+- Start and stop a local Python HTTP server.
+- Monitor service health using a health-check script.
+- Understand Linux processes, permissions, and logs.
+- Test DNS resolution, HTTP responses, and TCP ports.
+- Troubleshoot common Linux service issues.
+- Practice Git branches and Pull Requests.
 
 ## Technologies Used
 
-- Linux (Ubuntu)
-- Bash Shell Scripting
+- Ubuntu Linux
+- Bash Scripting
 - Python 3
-- Git & GitHub
-- Networking (DNS, HTTP, TCP)
-- curl and ss
+- Git and GitHub
+- HTML
+- curl
+- ss
+- getent
+- Linux Process Management
 
 ## Project Structure
 
 ```text
 devatrix-week-1/
+│
 ├── src/
 │   ├── index.html
 │   ├── setup.sh
 │   ├── start.sh
 │   ├── stop.sh
 │   └── health-check.sh
+│
 ├── docs/
 │   ├── networking.md
 │   ├── troubleshooting.md
-│   └── permission-test.txt
+│   ├── permission-test.txt
+│   └── command-outputs.md
+│
+├── screenshots/
+│   ├── 01-Devatrix-Website-Top.png
+│   ├── 02-Devatrix-Website-Modules.png
+│   └── 03-Devatrix-Website-Footer.png
+│
 ├── logs/
 ├── README.md
 └── .gitignore
 ```
 
-## Features
+## Project Features
 
-- Checks Python prerequisite and project files.
-- Creates project directories automatically.
-- Starts a local Python HTTP server on port 8081.
-- Records the server process ID and logs.
-- Stops the Devatrix service using its process ID.
-- Checks service health using curl.
-- Tests DNS resolution and HTTP responses.
-- Demonstrates common Linux troubleshooting scenarios.
+### 1. Automated Setup
 
-## How to Run
+The setup script checks Python, creates the required project folders, and verifies the sample HTML page.
 
-### 1. Setup
+Run:
 
 ```bash
 ./src/setup.sh
 ```
 
-### 2. Start Server
+### 2. Start HTTP Service
+
+Starts a local Python HTTP server on port 8081.
+
+Run:
 
 ```bash
 ./src/start.sh
 ```
 
-### 3. Health Check
-
-```bash
-./src/health-check.sh
-```
-
-### 4. Open Website
+Local address:
 
 ```text
 http://127.0.0.1:8081
 ```
 
-### 5. Stop Server
+### 3. Stop HTTP Service
+
+Stops the Devatrix HTTP server using its recorded process ID.
+
+Run:
 
 ```bash
 ./src/stop.sh
 ```
 
-## Networking Tests
+### 4. Health Monitoring
 
-Commands used:
+Checks whether the local HTTP server is responding successfully.
+
+Run:
+
+```bash
+./src/health-check.sh
+```
+
+### 5. Networking Tests
+
+The project uses:
+
+- `getent` for DNS resolution.
+- `curl` for HTTP response testing.
+- `ss` for checking listening TCP ports.
+
+Example:
 
 ```bash
 getent ahostsv4 localhost
@@ -88,33 +123,74 @@ curl -I http://localhost:8081
 sudo ss -ltnp | grep ':8081'
 ```
 
-The HTTP service returned `200 OK` during testing.
+### 6. Troubleshooting
 
-## Troubleshooting
+Three common faults were simulated and fixed:
 
-Three issues were simulated and resolved:
+| Fault | Cause | Solution |
+|---|---|---|
+| Wrong Port | Incorrect port number | Use port 8081 |
+| Stopped Service | HTTP server not running | Run start.sh |
+| Permission Problem | File permission set to 000 | Run chmod 644 |
 
-1. Wrong port – corrected the port to 8081.
-2. Stopped service – restarted the HTTP server.
-3. File permission – restored read permission using chmod.
+Detailed troubleshooting results are available in:
 
-Detailed results are available in `docs/troubleshooting.md`.
+`docs/troubleshooting.md`
+
+## Website Screenshots
+
+### 1. Devatrix Website Homepage
+
+![Devatrix Website Homepage](screenshots/01-Devatrix-Website-Top.png)
+
+### 2. Technical Modules
+
+![Devatrix Technical Modules](screenshots/02-Devatrix-Website-Modules.png)
+
+### 3. Lab Environment and Footer
+
+![Devatrix Website Footer](screenshots/03-Devatrix-Website-Footer.png)
+
+## Documentation
+
+Additional project documentation:
+
+- `docs/networking.md` – DNS, HTTP, and TCP port testing.
+- `docs/troubleshooting.md` – Three simulated faults and their solutions.
+- `docs/command-outputs.md` – Sanitized command outputs.
 
 ## Learning Outcomes
 
-- Linux directory and file management.
-- Bash scripting fundamentals.
-- Process and service management.
-- File permissions.
-- Git branching workflow.
-- DNS, HTTP, and TCP fundamentals.
-- Basic service troubleshooting.
+Through this project, I gained practical experience in:
 
-## Security Note
+- Linux system administration.
+- Bash scripting and automation.
+- Linux service and process management.
+- File permissions and troubleshooting.
+- Basic networking and HTTP communication.
+- Git branching and Pull Request workflow.
+- Technical documentation.
 
-The HTTP server is bound to `127.0.0.1` and is intended for local lab testing only. No credentials or sensitive information are included.
+## Security Notes
+
+- The HTTP server is bound to `127.0.0.1`.
+- No public inbound port is required for the local lab.
+- No passwords, tokens, or private credentials are stored in the repository.
+- The project uses Python's built-in HTTP server.
+
+## Author
+
+**Kamran Bashir**
+
+GitHub: [kamranbashir2324](https://github.com/kamranbashir2324)
+
+## Project Repository
+
+[Devatrix Week 1 – GitHub Repository](https://github.com/kamranbashir2324/devatrix-week-1)
 
 ---
 
-**Developed as a hands-on DevOps engineering learning project.**
+**Devatrix Technologies – Engineering Fellowship Program (2026–27)**
+
+**Week 1: Linux, Git & Networking Foundations**
 
