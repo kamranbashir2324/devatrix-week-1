@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Devatrix Week 1 Linux Service Setup and Troubleshooting Toolkit">
+    <title>Devatrix Labs | Linux Service Operations</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1220;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #111d32;
+            border-bottom: 1px solid #263750;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-icon {
+            background: #1d4ed8;
+            color: white;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .program {
+            color: #93a4bb;
+            font-size: 12px;
+            text-align: right;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 24px;
+        }
+
+        .hero {
+            padding: 45px;
+            border: 1px solid #263750;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #14243d, #101a2d);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #172f50;
+            color: #7dd3fc;
+            border: 1px solid #24517b;
+            border-radius: 30px;
+            padding: 6px 13px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: clamp(30px, 5vw, 43px);
+            line-height: 1.2;
+            margin: 20px 0 13px;
+        }
+
+        .hero-description {
+            color: #a7b5c9;
+            max-width: 720px;
+            font-size: 15px;
+        }
+
+        .terminal {
+            margin-top: 30px;
+            background: #080f1c;
+            border: 1px solid #263750;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            padding: 12px 17px;
+            background: #111d32;
+            border-bottom: 1px solid #263750;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-title {
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .terminal-label {
+            color: #93a4bb;
+            font-size: 10px;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .terminal-command {
+            color: #7dd3fc;
+        }
+
+        .terminal-output {
+            color: #86efac;
+            margin-top: 7px;
+        }
+
+        .terminal-note {
+            color: #64748b;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            margin-top: 13px;
+        }
+
+        .section-heading {
+            margin: 45px 0 20px;
+        }
+
+        .section-heading h2 {
+            color: #ffffff;
+            font-size: 23px;
+        }
+
+        .section-heading p {
+            color: #8494aa;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: #111d32;
+            border: 1px solid #263750;
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-icon {
+            color: #60a5fa;
+            font-size: 24px;
+        }
+
+        .module-number {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .card h3 {
+            color: #ffffff;
+            font-size: 17px;
+            margin: 13px 0 7px;
+        }
+
+        .card p {
+            color: #9aabc0;
+            font-size: 13px;
+        }
+
+        .environment {
+            margin-top: 35px;
+            background: #111d32;
+            border: 1px solid #263750;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .environment h2 {
+            color: white;
+            font-size: 19px;
+            margin-bottom: 17px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #263750;
+            font-size: 13px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #93a4bb;
+        }
+
+        .info-value {
+            color: #e2e8f0;
+            text-align: right;
+        }
+
+        footer {
+            border-top: 1px solid #263750;
+            text-align: center;
+            padding: 25px 15px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                margin: 30px auto;
+            }
+
+            .hero {
+                padding: 27px 20px;
+            }
+
+            .modules {
+                grid-template-columns: 1fr;
+            }
+
+            .program {
+                text-align: left;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .info-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <div class="brand-icon">&gt;_</div>
+            DEVATRIX<span>.</span> LABS
+        </div>
+
+        <div class="program">
+            ENGINEERING FELLOWSHIP PROGRAM<br>
+            COHORT 2026–27
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="tag">WEEK 01 · DEVOPS ENGINEERING</span>
+
+        <h1>Linux Service Operations</h1>
+
+        <p class="hero-description">
+            A hands-on engineering toolkit focused on Linux administration,
+            Bash automation, local HTTP service management, networking
+            fundamentals and systematic troubleshooting.
+        </p>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <span class="terminal-title">LAB TERMINAL</span>
+                <span class="terminal-label">COMMAND EXAMPLE</span>
+            </div>
+
+            <div class="terminal-body">
+                <div class="terminal-command">
+                    ubuntu@linux-lab:~$ python3 -m http.server 8080
+                </div>
+
+                <div class="terminal-output">
+                    Serving HTTP on port 8080
+                </div>
+
+                <p class="terminal-note">
+                    Illustrative command and output — actual service
+                    status will be verified during the lab.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-heading">
+        <h2>Core Engineering Modules</h2>
+        <p>Technical areas covered in this practical assignment.</p>
+    </section>
+
+    <section class="modules">
+
+        <article class="card">
+            <div class="card-top">
+                <span class="card-icon">&#9000;</span>
+                <span class="module-number">MODULE 01</span>
+            </div>
+            <h3>Linux Administration</h3>
+            <p>
+                Shell navigation, file permissions, process inspection
+                and essential Linux command-line operations.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-top">
+                <span class="card-icon">&#9881;</span>
+                <span class="module-number">MODULE 02</span>
+            </div>
+            <h3>Service Management</h3>
+            <p>
+                HTTP server setup, process ID tracking, log management
+                and controlled service shutdown.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-top">
+                <span class="card-icon">&#8644;</span>
+                <span class="module-number">MODULE 03</span>
+            </div>
+            <h3>Networking & HTTP</h3>
+            <p>
+                DNS resolution, HTTP response testing, listening ports
+                and local network service inspection.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-top">
+                <span class="card-icon">&#9881;</span>
+                <span class="module-number">MODULE 04</span>
+            </div>
+            <h3>Troubleshooting</h3>
+            <p>
+                Fault simulation, symptom analysis, root cause
+                identification and corrective actions.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="environment">
+        <h2>Lab Environment</h2>
+
+        <div class="info-row">
+            <span class="info-label">Operating System</span>
+            <span class="info-value">Ubuntu Linux</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Automation</span>
+            <span class="info-value">Bash Scripting</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">HTTP Service</span>
+            <span class="info-value">Python HTTP Server · Port 8080</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Version Control</span>
+            <span class="info-value">Git & GitHub</span>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    DEVATRIX TECHNOLOGIES · ENGINEERING FELLOWSHIP · WEEK 01
+</footer>
+
+</body>
+</html>
